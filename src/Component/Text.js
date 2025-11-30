@@ -12,13 +12,7 @@ export default function Text(props) {
         setText(newText);
         props.showAlert("Your Text Cconverted to LowerCase !","success");
     }
-    const handleClearClick=()=>{
-        let newText='';
-        setText(newText)
-        const toggle = document.getElementById('toggle');
-        if (toggle) toggle.innerHTML = "Speak" 
-        window.speechSynthesis.cancel();
-    }
+
     const speak= () => {
         let msg = new SpeechSynthesisUtterance(text);
         window.speechSynthesis.speak(msg);
@@ -43,6 +37,25 @@ export default function Text(props) {
         setText(newText.join(" "));
         props.showAlert("Extra Spaces Removed !","success");
     }
+
+       const handleCapitalize = () => {
+        let newText = text
+            .toLowerCase()
+            .replace(/(^\s*[a-z])|([.!?]\s*[a-z])/g, function (match) {
+                return match.toUpperCase();
+            });
+
+        setText(newText);
+        props.showAlert("Text Capitalized Successfully!", "success");
+    };
+
+        const handleClearClick=()=>{
+        let newText='';
+        setText(newText)
+        const toggle = document.getElementById('toggle');
+        if (toggle) toggle.innerHTML = "Speak" 
+        window.speechSynthesis.cancel();
+    }
     const handleOnChange =(event)=>{
         // console.log("OnChange");
         setText(event.target.value);
@@ -58,6 +71,7 @@ export default function Text(props) {
             <button className="btn btn-primary mx-2 my-1" disabled={text.length===0} onClick={handleLowClick}>Convert to LowerCase</button>
             <button className="btn btn-primary mx-2 my-1" disabled={text.length===0} onClick={handleCopy}>Copy</button>
             <button className="btn btn-primary mx-2 my-1" disabled={text.length===0} onClick={handleExtraSpaces}>Remove Extra Spaces</button>
+            <button className="btn btn-primary mx-2 my-1" disabled={text.length === 0} onClick={handleCapitalize}>Capitalize</button>
             <button type="submit" disabled={text.length===0} className="btn btn-warning mx-2 my-2" onClick={speak}  id="toggle">Speak</button>
             <button className="btn btn-success mx-3 my-1" disabled={text.length===0} onClick={handleClearClick}>Clear</button>
         </div>
